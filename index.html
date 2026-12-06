@@ -1,79 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Nyamuras Kick Up</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+        />
+        <title>Nyamuras Kick Up</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div id="game-container">
+            <canvas id="gameCanvas"></canvas>
 
-    <div id="game-container">
-        <canvas id="gameCanvas"></canvas>
+            <header id="hud" class="hidden">
+                <div class="score-box">
+                    <span class="label">СЧЕТ</span>
+                    <span id="current-score">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="label">РЕКОРД</span>
+                    <span id="best-score">0</span>
+                </div>
+            </header>
 
-        <header id="hud" class="hidden">
-            <div class="score-box">
-                <span class="label">СЧЕТ</span>
-                <span id="current-score">0</span>
+            <div id="start-menu" class="overlay">
+                <div class="shake-title">
+                    <h1 class="title-main">NYAMURAS</h1>
+                    <span class="title-top">KICK UP</span>
+                </div>
+                <p class="subtitle">Поймай кошкодевочку</p>
+                <div class="record-badge">
+                    Рекорд: <span id="menu-best-score">0</span>
+                </div>
+                <button id="start-btn" class="btn">СТАРТ</button>
+
+                <div class="social-links">
+                    <a
+                        href="https://www.twitch.tv/nyamuras"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-link twitch"
+                    >
+                        <svg
+                            class="social-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"
+                            />
+                        </svg>
+                        <span>nyamuras</span>
+                    </a>
+                    <a
+                        href="https://t.me/nyamuras"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-link telegram"
+                    >
+                        <svg
+                            class="social-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345-.48.33-.913.32c-.3-.007-.878-.17-1.307-.31-.527-.171-.946-.262-.91-.553q.028-.227.624-.466 2.444-1.065 3.257-1.403c1.55-.645 1.872-.757 2.082-.76.046 0 .148.011.215.066s.114.13.124.211q.018.146-.006.318"
+                            />
+                        </svg>
+                        <span>nyamuras</span>
+                    </a>
+                </div>
             </div>
-            <div class="score-box">
-                <span class="label">РЕКОРД</span>
-                <span id="best-score">0</span>
-            </div>
-        </header>
 
-        <div id="start-menu" class="overlay">
-            <div class="shake-title">
-                <h1 class="title-main">NYAMURAS</h1>
-                <span class="title-top">KICK UP</span>
-            </div>
-            <p class="subtitle">Поймай кошкодевочку</p>
-            <div class="record-badge">Рекорд: <span id="menu-best-score">0</span></div>
-            <button id="start-btn" class="btn">СТАРТ</button>
-
-            <div class="social-links">
-                <a href="https://www.twitch.tv/nyamuras" target="_blank" rel="noopener noreferrer" class="social-link twitch">
-                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
-                    </svg>
-                    <span>nyamuras</span>
-                </a>
-                <a href="https://t.me/nyamuras" target="_blank" rel="noopener noreferrer" class="social-link telegram">
-                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345-.48.33-.913.32c-.3-.007-.878-.17-1.307-.31-.527-.171-.946-.262-.91-.553q.028-.227.624-.466 2.444-1.065 3.257-1.403c1.55-.645 1.872-.757 2.082-.76.046 0 .148.011.215.066s.114.13.124.211q.018.146-.006.318"/>
-                    </svg>
-                    <span>nyamuras</span>
-                </a>
+            <div id="game-over-menu" class="overlay hidden">
+                <img id="game-over-anim" src="assets/upal.avif" alt="УПАЛ!" />
+                <div class="stats">
+                    <p>Набрано очков: <strong id="final-score">0</strong></p>
+                    <p>
+                        Лучший результат:
+                        <strong id="gameover-best-score">0</strong>
+                    </p>
+                </div>
+                <button id="restart-btn" class="btn">ЕЩЕ РАЗ</button>
+                <div class="social-links">
+                    <a
+                        href="https://www.twitch.tv/nyamuras"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-link twitch"
+                    >
+                        <svg
+                            class="social-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"
+                            />
+                        </svg>
+                        <span>nyamuras</span>
+                    </a>
+                    <a
+                        href="https://t.me/nyamuras"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="social-link telegram"
+                    >
+                        <svg
+                            class="social-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345-.48.33-.913.32c-.3-.007-.878-.17-1.307-.31-.527-.171-.946-.262-.91-.553q.028-.227.624-.466 2.444-1.065 3.257-1.403c1.55-.645 1.872-.757 2.082-.76.046 0 .148.011.215.066s.114.13.124.211q.018.146-.006.318"
+                            />
+                        </svg>
+                        <span>nyamuras</span>
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div id="game-over-menu" class="overlay hidden">
-            <img id="game-over-anim" src="assets/upal.avif" alt="УПАЛ!">
-            <div class="stats">
-                <p>Набрано очков: <strong id="final-score">0</strong></p>
-                <p>Лучший результат: <strong id="gameover-best-score">0</strong></p>
-            </div>
-            <button id="restart-btn" class="btn">ЕЩЕ РАЗ</button>
-            <div class="social-links">
-                <a href="https://www.twitch.tv/nyamuras" target="_blank" rel="noopener noreferrer" class="social-link twitch">
-                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
-                    </svg>
-                    <span>nyamuras</span>
-                </a>
-                <a href="https://t.me/nyamuras" target="_blank" rel="noopener noreferrer" class="social-link telegram">
-                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345-.48.33-.913.32c-.3-.007-.878-.17-1.307-.31-.527-.171-.946-.262-.91-.553q.028-.227.624-.466 2.444-1.065 3.257-1.403c1.55-.645 1.872-.757 2.082-.76.046 0 .148.011.215.066s.114.13.124.211q.018.146-.006.318"/>
-                    </svg>
-                    <span>nyamuras</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <script src="game.js"></script>
-</body>
+        <script type="module" src="main.js"></script>
+    </body>
 </html>

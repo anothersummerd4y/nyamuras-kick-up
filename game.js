@@ -102,6 +102,9 @@ export class Game {
         }
 
         this.canvas.addEventListener('mousedown', handleInput)
+        this.canvas.addEventListener('touchstart', handleInput, {
+            passive: false,
+        })
     }
 
     startGame() {
